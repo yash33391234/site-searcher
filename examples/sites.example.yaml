@@ -1,0 +1,70 @@
+version: 1
+defaults:
+  timeout: 15.0
+  limit: 10
+  user_agent: >-
+    Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)
+    AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+
+sites:
+  hn:
+    name: Hacker News
+    description: Search Hacker News stories via the Algolia API
+    tags: [tech, news]
+    mode: json
+    url: https://hn.algolia.com/api/v1/search
+    params:
+      query: "{query}"
+      page: "{page_zero}"
+      hitsPerPage: "{limit}"
+      tags: story
+    results_path: hits
+    open_url: https://hn.algolia.com/?q={query}
+    fields:
+      title: title
+      url:
+        path: url
+        default_template: https://news.ycombinator.com/item?id={objectID}
+      author: author
+      points: points
+      comments: num_comments
+
+  github:
+    name: GitHub Repositories
+    description: Search GitHub repositories (uses GITHUB_TOKEN env var if set)
+    tags: [code, tech]
+    mode: json
+    url: https://api.github.com/search/repositories
+    params:
+      q: "{query}"
+      page: "{page}"
+      per_page: "{limit}"
+    headers:
+      Accept: application/vnd.github+json
+      Authorization: "${GITHUB_TOKEN:+Bearer ${GITHUB_TOKEN}}"
+    results_path: items
+    open_url: https://github.com/search?q={query}&type=repositories
+    fields:
+      title: full_name
+      url: html_url
+      snippet: description
+      stars: stargazers_count
+      language: language
+
+  lobsters:
+    name: Lobsters
+    description: Search Lobsters stories (HTML scraping example)
+    tags: [tech]
+    mode: html
+    url: https://lobste.rs/search
+    params:
+      q: "{query}"
+      what: stories
+    base_url: https://lobste.rs
+    container: li.story
+    fields:
+      title: a.u-url
+      url:
+        selector: a.u-url
+        attr: href
+      score: div.score
