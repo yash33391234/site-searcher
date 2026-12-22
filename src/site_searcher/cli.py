@@ -79,7 +79,7 @@ def _get_store(ctx: click.Context) -> ConfigStore:
 )
 @click.pass_context
 def cli(ctx: click.Context, config_path: Path | None) -> None:
-    """Search configured websites directly from your terminal."""
+    """CLI SiteSearch Universal — search configured websites directly from your terminal."""
     ctx.ensure_object(dict)
     ctx.obj["store"] = ConfigStore(config_path)
 

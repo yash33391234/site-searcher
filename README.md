@@ -1,6 +1,6 @@
-# site-searcher
+# CLI SiteSearch Universal
 
-A configurable CLI website searcher (`site-searcher` / `ss`) that saves per-site HTML scraping and JSON API configurations in YAML and displays results directly in your terminal.
+**CLI SiteSearch Universal** (`site-searcher` / `ss`) is a configurable CLI website searcher that saves per-site HTML scraping and JSON API configurations in YAML and displays results directly in your terminal.
 
 ## Features
 
